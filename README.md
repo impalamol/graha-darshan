@@ -4,7 +4,7 @@ Live site: https://impalamol.github.io/graha-darshan/
 
 A free 3D kundli and bhavishya for the web, in English, Hindi and Marathi. Enter a name, birth date, time and place to see where the planets stood, move through dasha periods, and read a traditional Jyotish interpretation.
 
-It is a static site: no server, no database, no build step, no tracking. What a visitor enters stays in memory and is gone when the tab closes.
+It is a static site: no server, no database, no build step. Optional Google AdSense units are off unless configured. What a visitor enters stays in memory and is gone when the tab closes.
 
 ## What it shows
 
@@ -28,6 +28,10 @@ Browser modules need a web server, so opening `index.html` directly will not wor
 npx serve .
 npm test
 ```
+
+## Ads
+
+Put your AdSense publisher ID and two display ad slot numbers in `js/config.js`. Leave `client` empty to keep ads, and Google's script, off. AdSense also needs an `ads.txt` at the root of the domain, not inside this project's folder.
 
 ## Files
 

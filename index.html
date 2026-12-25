@@ -63,12 +63,17 @@
     </details>
     <p class="err" id="err" role="alert"></p>
     <button class="go" data-t="go">Show my kundli</button>
-    <p class="fine" data-t="privacy">Nothing is stored or sent. Close the tab and it is gone.</p>
+    <p class="fine" id="privacyNote" data-t="privacy">Nothing is stored or sent. Close the tab and it is gone.</p>
   </form>
 </section>
 
-<main id="reading"></main>
-<footer><p data-t="note"></p><p data-t="source"></p></footer>
+<main id="reading">
+  <div id="part1"></div>
+  <aside class="ad" data-slot="middle" hidden><small data-t="ad">Advertisement</small></aside>
+  <div id="part2"></div>
+  <aside class="ad" data-slot="end" hidden><small data-t="ad">Advertisement</small></aside>
+</main>
+<footer><p data-t="note"></p><p data-t="source"></p><p><a href="privacy.html" data-t="privacyLink">Privacy</a></p></footer>
 
 <script src="vendor/astronomy.browser.min.js"></script>
 <script type="module" src="js/app.js"></script>
