@@ -246,6 +246,8 @@ export const UI = {
   manual: T('Enter coordinates instead|निर्देशांक स्वयं भरें|अक्षांश-रेखांश स्वतः भरा'), lat: T('Latitude|अक्षांश|अक्षांश'), lon: T('Longitude|देशांतर|रेखांश'), zone: T('Time zone|समय क्षेत्र|वेळ क्षेत्र'),
   go: T('Show my kundli|मेरी कुंडली दिखाएँ|माझी कुंडली दाखवा'), edit: T('Change details|विवरण बदलें|तपशील बदला'),
   privacy: T('Nothing is stored or sent. Close the tab and it is gone.|कुछ भी सहेजा या भेजा नहीं जाता। टैब बंद करते ही सब मिट जाता है।|काहीही साठवले किंवा पाठवले जात नाही. टॅब बंद केला की सगळे पुसले जाते.'),
+  privacyAds: T('Your birth details are never saved or sent. Ads on this site may use cookies.|आपका जन्म विवरण न सहेजा जाता है, न भेजा जाता है। इस साइट के विज्ञापन कुकीज़ का उपयोग कर सकते हैं।|तुमचे जन्म तपशील साठवले किंवा पाठवले जात नाहीत. या साइटवरील जाहिराती कुकीज वापरू शकतात.'),
+  privacyLink: T('Privacy|गोपनीयता|गोपनीयता'), ad: T('Advertisement|विज्ञापन|जाहिरात'),
   sample: T('Sample chart|नमूना कुंडली|नमुना कुंडली'), sampleNote: T('This is a sample chart. Enter your own details above.|यह नमूना कुंडली है। ऊपर अपना विवरण भरें।|ही नमुना कुंडली आहे. वर तुमचे तपशील भरा.'),
   sky: T('Sky|आकाश|आकाश'), wheel: T('Wheel|राशिचक्र|राशिचक्र'), kundli: T('Kundli|कुंडली|कुंडली'),
   birth: T('Birth|जन्म|जन्म'), today: T('Today|आज|आज'), play: T('Play|चलाएँ|चालवा'), pause: T('Pause|रोकें|थांबवा'),

@@ -3,6 +3,7 @@
 import * as A from './astro.js';
 import * as J from './jyotish.js';
 import * as T from './text.js';
+import { adsOn, startAds } from './ads.js';
 import { createScene, COLORS, HOUSE_NUM, slot } from './scene.js';
 
 const $ = id => document.getElementById(id), all = s => [...document.querySelectorAll(s)];
@@ -158,7 +159,7 @@ function renderReading() {
   const yogaList = []; // several raja or dhana pairs share one entry
   for (const y of c.yogas) { const same = yogaList.find(z => z.key === y.key); if (same) { same.pairs.push(y.ids); same.soft &&= y.soft; } else yogaList.push({ ...y, pairs: [y.ids] }); }
   const top = window.self === window.top;
-  $('reading').innerHTML = `
+  $('part1').innerHTML = `
   <section class="who"><div class="id"><div><h2>${esc(c.name || (c.sample ? t('sample') : t('chart')))}</h2>
       <p>${fmt(c.birth, { day: 'numeric', month: 'long', year: 'numeric' })}${c.known ? ', ' + fmt(c.birth, { hour: 'numeric', minute: '2-digit' }) : ''}, ${esc(c.place.name)}</p>${c.sample ? `<p>${t('sampleNote')}</p>` : ''}</div>
       <div class="acts"><button type="button" id="copy">${t('copy')}</button>${top ? `<button type="button" id="print">${t('print')}</button>` : ''}</div></div>
@@ -170,8 +171,8 @@ function renderReading() {
 
   <section class="alt"><h2>${t('bhavishya')}</h2>
     <div class="nature"><h3>${t('nature')}</h3>${c.known ? `<p class="big">${T.LAGNA_TEXT[c.lagnaSign][L]}</p>` : ''}<p class="big">${T.MOON_TEXT[c.moonSign][L]} ${T.SAY.nak[L](T.NAKSHATRA[moon.nak][L], T.NAK_TEXT[moon.nak][L])}</p></div>
-    <div>${Object.entries(T.AREAS).filter(([, a]) => adult || !a.adult).map(areaHTML).join('')}</div></section>
-
+    <div>${Object.entries(T.AREAS).filter(([, a]) => adult || !a.adult).map(areaHTML).join('')}</div></section>`;
+  $('part2').innerHTML = `
   <section><h2>${t('now')}</h2><div class="nowp"><div><h3>${pn(cur.maha)}</h3><p>${T.UNTIL[L](my(A.dashaAt(c.dashas, +now).maha.end))}</p><p>${T.DASHA_TEXT[cur.maha][L]} ${focus(cur.maha)}</p></div>
       <div><h3>${pn(cur.maha)} – ${pn(cur.antar)}</h3><p>${T.UNTIL[L](my(cur.end))} ${tone(cur.level)}</p><p>${cur.antar === cur.maha ? '' : `${T.DASHA_TEXT[cur.antar][L]} ${focus(cur.antar)}`}</p></div></div>
     <h3 class="sub">${t('ahead')}</h3><div class="rows" style="margin-top:14px">${periods.slice(1).map(p => `<div><b>${pn(p.maha)} – ${pn(p.antar)}<small>${my(p.start)} – ${my(p.end)}</small></b><p>${T.DASHA_TEXT[p.antar][L]} ${focus(p.antar)}</p>${tone(p.level)}</div>`).join('')}</div>
@@ -187,7 +188,7 @@ function renderReading() {
     <h3 class="sub">${t('sav')}</h3><p class="note">${t('savNote')}</p>
     <div class="sav">${order.map((s, h) => `<div${sav[s] >= 30 ? ' class="hi"' : ''}>${sav[s]}<i style="height:${Math.max(6, (sav[s] - 12) * 4.2)}px"></i><small>${h + 1}</small></div>`).join('')}</div></section>`;
   $('copy').onclick = async e => {
-    const b = e.currentTarget; const body = `${$('reading').innerText}\n\n${t('note')}`;
+    const b = e.currentTarget; const body = `${$('part1').innerText}\n\n${$('part2').innerText}\n\n${t('note')}`;
     try { await navigator.clipboard.writeText(body); b.textContent = t('copied'); } catch { b.textContent = t('copyFail'); }
     setTimeout(() => (b.textContent = t('copy')), 2500);
   };
@@ -199,6 +200,7 @@ function setLang(i) {
   L = i; document.documentElement.lang = T.LANGS[i];
   all('[data-t]').forEach(e => (e.textContent = t(e.dataset.t))); all('[data-a]').forEach(e => e.setAttribute('aria-label', t(e.dataset.a))); all('[data-p]').forEach(e => (e.placeholder = t(e.dataset.p)));
   all('[data-lang]').forEach(b => b.setAttribute('aria-pressed', T.LANGS[i] === b.dataset.lang));
+  if (adsOn) $('privacyNote').textContent = t('privacyAds');
   $('err').textContent = ''; $('play').textContent = t(playing ? 'pause' : 'play');
   if (chart) { buildTimeline(); setDay(day); hint(); renderReading(); scene?.resize(); }
 }
@@ -208,3 +210,4 @@ all('[data-lang]').forEach(b => (b.onclick = () => setLang(T.LANGS.indexOf(b.dat
 setLang(L);
 try { scene = createScene($('sky'), $('labels'), { onPick: choose, reduced }); } catch (e) { console.warn('3D unavailable', e); }
 open({ name: '', date: '1992-08-15', time: '07:45', place: { name: 'Nashik, Maharashtra', lat: 19.997, lon: 73.791, zone: 'Asia/Kolkata' } }, true);
+startAds();
