@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graha Darshan</title>
+<meta name="claude:search" content="A free 3D Vedic astrology site (kundli maker). Enter a name, birth date, time and place to see the planets in the sky, on a zodiac wheel and on a North Indian kundli board, scrub through dasha periods, and read a bhavishya in English, Hindi or Marathi. Dark teal stage with a vermilion reading section.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free, open-source 3D kundli and bhavishya in English, Hindi and Marathi. Nothing you enter leaves your browser.">
+<meta name="theme-color" content="#041316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d63f24'/%3E%3Cpath d='M5 5h22v22H5zM5 5l22 22M27 5 5 27M16 5l11 11-11 11L5 16z' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1 data-t="app">Graha Darshan</h1>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="mr" lang="mr">मराठी</button>
+  </div>
+</header>
+
+<section class="stage" id="stage">
+  <div class="view">
+    <canvas id="sky" aria-label="3D view of the planets"></canvas>
+    <div id="labels"></div>
+    <div class="views" role="group" aria-label="View">
+      <button type="button" data-view="sky" data-t="sky">Sky</button><button type="button" data-view="wheel" data-t="wheel">Wheel</button><button type="button" data-view="kundli" data-t="kundli">Kundli</button>
+    </div>
+    <div class="zoom"><button type="button" id="zin" data-a="zoomIn">+</button><button type="button" id="zout" data-a="zoomOut">−</button></div>
+    <p class="hint" id="hint"></p>
+    <aside class="card" id="card" hidden aria-live="polite"></aside>
+  </div>
+
+  <div class="time">
+    <div class="status">
+      <button type="button" id="play"></button>
+      <button type="button" id="toBirth" data-t="birth">Birth</button>
+      <button type="button" id="toToday" data-t="today">Today</button>
+      <p id="status"></p>
+    </div>
+    <div class="track">
+      <div class="maha" id="maha"></div><div class="antar" id="antar"></div>
+      <i class="today" id="todayMark"></i><i class="cursor" id="cursor"></i>
+      <input type="range" id="scrub" min="0" max="36525" step="1" value="0" data-a="timeline">
+    </div>
+  </div>
+
+  <form class="panel" id="panel" novalidate autocomplete="off">
+    <p class="lead" data-t="lead">See where the planets stood when you were born, and read your bhavishya.</p>
+    <label for="f-name" data-t="name">Name</label>
+    <input id="f-name" maxlength="60">
+    <div class="two">
+      <div><label for="f-date" data-t="date">Birth date</label><input id="f-date" type="date" min="1800-01-01"></div>
+      <div><label for="f-time" data-t="time">Birth time</label><input id="f-time" type="time"></div>
+    </div>
+    <label class="check"><input id="f-unknown" type="checkbox"><span data-t="noTime">I don’t know the time</span></label>
+    <div id="cityBox">
+      <label for="f-place" data-t="place">Birth place</label>
+      <div class="combo"><input id="f-place" role="combobox" aria-expanded="false" aria-controls="cities" aria-autocomplete="list" data-p="placeHint"><ul id="cities" role="listbox" hidden></ul></div>
+    </div>
+    <details id="manual"><summary data-t="manual">Enter coordinates instead</summary>
+      <div class="two"><div><label for="f-lat" data-t="lat">Latitude</label><input id="f-lat" inputmode="decimal" placeholder="19.997"></div><div><label for="f-lon" data-t="lon">Longitude</label><input id="f-lon" inputmode="decimal" placeholder="73.791"></div></div>
+      <label for="f-zone" data-t="zone">Time zone</label><select id="f-zone"><option>Asia/Kolkata</option></select>
+    </details>
+    <p class="err" id="err" role="alert"></p>
+    <button class="go" data-t="go">Show my kundli</button>
+    <p class="fine" data-t="privacy">Nothing is stored or sent. Close the tab and it is gone.</p>
+  </form>
+</section>
+
+<main id="reading"></main>
+<footer><p data-t="note"></p><p data-t="source"></p></footer>
+
+<script src="vendor/astronomy.browser.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
